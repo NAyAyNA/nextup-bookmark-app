@@ -27,7 +27,14 @@ router.post('/login', async (req, res) => {
   if (!isMatch) return res.status(400).json({ msg: 'Invalid credentials' });
 
   const token = jwt.sign({ userId: user._id }, JWT_SECRET, { expiresIn: '7d' });
-  res.json({ token });
+  //res.json({ token });
+  res.json({
+    token,
+    user: {
+      id: user._id,
+      name: user.name
+    }
+  });
 });
 
 export default router;
