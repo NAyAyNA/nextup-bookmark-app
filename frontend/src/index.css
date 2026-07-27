@@ -1,0 +1,343 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.app-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 50%, #fef2f2 100%);
+  min-height: 100vh;
+  width: 100%;   /* Make it span full width */
+  margin: 0;     /* Remove default margins */
+  padding: 0;
+}
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 320px;
+  background: linear-gradient(180deg, #f97316 0%, #dc2626 50%, #ec4899 100%);
+  color: white;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 32px 16px; /* smaller bottom padding */
+  overflow-y: auto;
+  overflow-x: hidden; /* hides horizontal scroll */
+  word-break: break-word; 
+}
+
+/* Main Content */
+.app-main {
+  flex: 1; /* fills rest of screen */
+  min-height: 100vh;
+  margin-left: 320px; /* push content so it doesn’t overlap */
+  padding: 2rem;      /* your existing padding */
+}
+
+/* Hero Section */
+.app-hero {
+  padding: 20px 5px 10px 45px;
+}
+
+.app-hero-content {
+  max-width: 100%;
+}
+
+.app-hero-title {
+  font-size: 90px;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 32px;
+  line-height: 1.1;
+  margin: 0 0 32px 0;
+}
+
+.app-hero-highlight {
+  background: linear-gradient(90deg, #f97316, #dc2626);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.app-hero-subtitle {
+  font-size: 24px;
+  color: #475569;
+  margin-bottom: 64px;
+  max-width: 512px;
+  margin: 0 0 64px 0;
+}
+
+/* Search Bar */
+.app-search-container {
+  position: relative;
+  max-width: 768px;
+}
+
+.app-search-icon {
+  position: absolute;
+  left: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fb923c;
+  width: 28px;
+  height: 28px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.app-search-input {
+  width: 100%;
+  padding: 24px 32px 24px 70px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid #fed7aa;
+  border-radius: 24px;
+  color: #1e293b;
+  font-size: 20px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.app-search-input::placeholder {
+  color: #fb923c;
+}
+
+.app-search-input:focus {
+  border-color: #f97316;
+}
+
+/* Search Results */
+.app-results {
+  padding: 0 48px 80px;
+}
+
+.app-results-container {
+  max-width: 1536px;
+}
+
+.app-results-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #1e293b;
+  margin: 20px 0px 48px 0;
+}
+
+.app-results-grid {
+  display: grid;
+  
+  grid-template-columns: repeat(auto-fill, 310px);
+  gap: 40px;
+}
+
+/* Result Card */
+.app-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid #fed7aa;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.app-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border-color: #fdba74;
+}
+
+.app-card-image-container {
+  position: relative;
+  width: 100%;
+  height: 300px; /* fixed height for all cards */
+  background-color: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.app-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* show full image */
+  background-color: #f0f0f0;
+}
+
+.app-bookmark-button {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 16px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.app-bookmark-button.bookmarked {
+  background: #f97316;
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.app-bookmark-button.not-bookmarked:hover {
+  background: #f97316;
+  color: white;
+}
+
+.app-bookmark-button.not-bookmarked {
+  background: rgba(255, 255, 255, 0.9);
+  color: #f97316;
+}
+
+
+.app-bookmark-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.app-bookmark-icon.filled {
+  fill: currentColor;
+}
+
+.app-card-content {
+  padding: 32px;
+}
+
+.app-card-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 12px 0;
+}
+
+.app-card-meta {
+  color: #ea580c;
+  font-size: 16px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.media-type-badge {
+  background-color: #ea580c; /* dark background */
+  color: white;              /* white text */
+  padding: 4px 7px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* Empty States */
+.app-empty-state {
+  padding: 0 48px 80px;
+}
+
+.app-empty-content {
+  max-width: 512px;
+  text-align: left;
+}
+
+.app-empty-icon {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 32px;
+  color: #fdba74;
+}
+
+.app-empty-emoji {
+  font-size: 144px;
+  margin-bottom: 32px;
+}
+
+.app-empty-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #475569;
+  margin: 20px 0px 48px 48px;
+}
+
+.app-empty-description {
+  font-size: 20px;
+  color: #475569;
+  margin: 0;
+}
+
+/* --- Responsive Sidebar Collapse --- */
+@media (max-width: 768px) {
+  .app-sidebar {
+    width: 72px; /* collapsed width */
+    padding: 16px 8px; /* tighter padding */
+  }
+
+  /* Hide text inside sidebar */
+  .app-logo-title,
+  .app-logo-subtitle,
+  .app-tab-button span,
+  .app-bookmarks-link span,
+  .app-auth-link span {
+    display: none;
+  }
+
+  /* Center icons */
+  .app-logo-container {
+    justify-content: center;
+  }
+
+  .app-tab-button,
+  .app-bookmarks-link,
+  .app-auth-link {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  /* Main content should shift less */
+  .app-main {
+    margin-left: 72px; /* match collapsed sidebar */
+    padding: 1rem;     /* reduce padding for small screens */
+  }
+
+  /* Hero section scaling */
+  .app-hero-title {
+    font-size: 48px;
+  }
+
+  .app-hero-subtitle {
+    font-size: 18px;
+    margin-bottom: 32px;
+  }
+
+  /* Grid adapts to smaller width */
+  .app-results-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  .app-card-image-container {
+    height: 220px; /* smaller cards */
+  }
+}

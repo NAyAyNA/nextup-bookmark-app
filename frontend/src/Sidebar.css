@@ -1,0 +1,177 @@
+
+
+.app-sidebar-top {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+  
+.app-logo-section {
+    margin-bottom: 58px;
+}
+  
+.app-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+  
+.app-logo-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+  
+.app-logo-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+}
+  
+.app-logo-subtitle {
+    color: #fed7aa;
+    margin: 0;
+    font-size: 16px;
+}
+  
+  /* Tab Navigation */
+.app-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+  
+.app-tab-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+  
+.app-tab-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+  
+.app-tab-button.active {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+  
+.app-tab-icon {
+    width: 24px;
+    height: 24px;
+}
+  
+  /* Bookmarks Link */
+.app-bookmarks-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+  
+.app-bookmarks-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+  
+.app-welcome {
+  color: white;
+  font-size: 22px;
+  font-weight: 500;
+}
+  
+.app-auth-links {
+    margin-top: auto; /* pushes to bottom of sidebar-top */
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    align-self: center;
+    margin-bottom: 2rem;
+}
+  
+.app-auth-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 14px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    border: none;
+}
+  
+.app-auth-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* default desktop = as you already have */
+
+/* Tablet/Mobile */
+@media (max-width: 768px) {
+    .app-sidebar {
+      width: 72px; /* shrink width */
+    }
+  
+    .app-logo-title,
+    .app-logo-subtitle,
+    .app-tab-button span,
+    .app-bookmarks-link span,
+    .app-auth-link span {
+      display: none; /* hide text */
+    }
+  
+    .app-logo-container {
+      justify-content: center;
+    }
+  
+    .app-tab-button {
+      justify-content: center;
+      padding: 12px;
+    }
+  
+    .app-bookmarks-link {
+      justify-content: center;
+      padding: 12px;
+    }
+  
+    .app-auth-link {
+      justify-content: center;
+      padding: 12px;
+    }
+  }
+  
